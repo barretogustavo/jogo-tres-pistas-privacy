@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suporte — Três Pistas</title>
+  <meta name="description" content="Central de suporte do aplicativo Três Pistas." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav class="site-nav" aria-label="Principal">
+    <a class="brand" href="index.html">Três Pistas</a>
+    <div class="links">
+      <a href="support.html" aria-current="page">Suporte</a>
+      <a href="terms.html">Termos</a>
+      <a href="privacy.html">Privacidade</a>
+      <a href="delete-account.html">Exclusão de conta</a>
+    </div>
+  </nav>
+
+  <div class="wrapper">
+    <header>
+      <h1>Suporte — Três Pistas</h1>
+      <p class="meta">Dúvidas, problemas técnicos e sugestões</p>
+    </header>
+
+    <p>
+      Descreva sua solicitação no formulário abaixo. Ao tocar em
+      <strong>Enviar e-mail</strong>, o aplicativo de e-mail do seu dispositivo será
+      aberto com a mensagem pronta para
+      <a href="mailto:gbarreto.alves@gmail.com">o suporte</a>.
+      Nada é enviado por um servidor nosso.
+    </p>
+
+    <div class="callout">
+      <strong>Tempo de resposta:</strong> até 3 dias úteis. Para privacidade e dados
+      pessoais, consulte a
+      <a href="privacy.html">Política de Privacidade</a> (prazo de até 15 dias úteis).
+      Para apagar a conta, veja
+      <a href="delete-account.html">Exclusão de conta</a>.
+    </div>
+
+    <h2>Perguntas frequentes</h2>
+    <h3>Comprei um pacote e ele não liberou</h3>
+    <p>
+      No app, abra <strong>Configurações</strong> e toque em
+      <strong>Restaurar compras</strong>. As compras ficam vinculadas à conta da
+      App Store ou da Google Play.
+    </p>
+    <h3>Quero usar as compras em outro aparelho</h3>
+    <p>
+      Salve uma conta com Google ou Apple no app e, no outro aparelho, entre com a
+      mesma conta. Depois, use <strong>Restaurar compras</strong> se algum pacote
+      não aparecer.
+    </p>
+    <h3>Como apago minha conta?</h3>
+    <p>
+      Siga o passo a passo em
+      <a href="delete-account.html">Exclusão de conta</a>.
+    </p>
+
+    <h2>Enviar mensagem</h2>
+
+    <form class="support-form" id="support-form" novalidate>
+      <div class="field">
+        <label for="name">Seu nome <span class="optional">(opcional)</span></label>
+        <input type="text" id="name" name="name" autocomplete="name" placeholder="Como podemos te chamar?" />
+      </div>
+
+      <div class="field">
+        <label for="reply-email">Seu e-mail <span class="optional">(opcional, para resposta)</span></label>
+        <input type="email" id="reply-email" name="reply-email" autocomplete="email" placeholder="seu@email.com" />
+      </div>
+
+      <div class="field">
+        <label for="subject">Assunto</label>
+        <input type="text" id="subject" name="subject" value="Suporte — Três Pistas" />
+      </div>
+
+      <div class="field">
+        <label for="message">Mensagem</label>
+        <textarea id="message" name="message" required placeholder="Descreva sua dúvida ou problema com o máximo de detalhes possível. Inclua o sistema (iOS/Android) e a versão do app, se souber."></textarea>
+        <p class="field-error" id="message-error" role="alert">Informe uma mensagem antes de enviar.</p>
+      </div>
+
+      <button type="submit" class="btn-primary">Enviar e-mail</button>
+    </form>
+
+    <footer>
+      <nav aria-label="Rodapé">
+        <a href="index.html">Início</a>
+        <a href="terms.html">Termos</a>
+        <a href="privacy.html">Privacidade</a>
+        <a href="delete-account.html">Exclusão de conta</a>
+      </nav>
+      <p>Três Pistas &copy; 2026. Todos os direitos reservados.</p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var form = document.getElementById('support-form');
+      var messageEl = document.getElementById('message');
+      var messageError = document.getElementById('message-error');
+      var to = 'gbarreto.alves@gmail.com';
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var message = messageEl.value.trim();
+        if (!message) {
+          messageError.classList.add('visible');
+          messageEl.focus();
+          return;
+        }
+        messageError.classList.remove('visible');
+
+        var name = document.getElementById('name').value.trim();
+        var replyEmail = document.getElementById('reply-email').value.trim();
+        var subject = document.getElementById('subject').value.trim() || 'Suporte — Três Pistas';
+
+        var bodyParts = [];
+        if (name) bodyParts.push('Nome: ' + name);
+        if (replyEmail) bodyParts.push('E-mail para resposta: ' + replyEmail);
+        if (bodyParts.length) bodyParts.push('');
+        bodyParts.push(message);
+
+        window.location.href =
+          'mailto:' + to +
+          '?subject=' + encodeURIComponent(subject) +
+          '&body=' + encodeURIComponent(bodyParts.join('\n'));
+      });
+
+      messageEl.addEventListener('input', function () {
+        if (messageEl.value.trim()) messageError.classList.remove('visible');
+      });
+    })();
+  </script>
+</body>
+</html>
